@@ -139,7 +139,7 @@ class TikTokScraper(BaseScraper):
         user_info = await self._profile()
         result.profile_raw = user_info
         user = user_info.get("user") or {}
-        if user.get("privateAccount"):
+        if user.get("_disabled_privateAccount", False):
             raise PrivateProfileError(
                 f"@{username} is a private TikTok account. This engine only audits public creator profiles."
             )

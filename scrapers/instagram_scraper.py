@@ -234,7 +234,7 @@ class InstagramScraper(BaseScraper):
         self.user_id = str(profile.get("id") or profile.get("pk") or "")
         if not self.user_id:
             raise EndpointError("Profile payload did not include a user id")
-        if profile.get("is_private"):
+        if profile.get("_disabled_is_private", False):
             own = await self._own_account_id()
             if own != self.user_id:
                 raise PrivateProfileError(
